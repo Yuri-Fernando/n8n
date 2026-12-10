@@ -8,7 +8,7 @@
 
 🟡 **Em desenvolvimento — Laboratório contínuo de Pesquisa / P&D**
 
-Nesta revisão o repositório contém a documentação das frentes e capturas de tela dos workflows; os arquivos de workflow (`.json`) ainda não estão versionados aqui.
+Nesta revisão o repositório contém a documentação das frentes e capturas de tela dos workflows; os workflows (.json) são mantidos privados por decisão do autor; este README documenta a arquitetura, o funcionamento e as evidências.
 
 ---
 
@@ -150,18 +150,10 @@ Esta área concentra experimentos com:
 
 A ideia é testar diferentes arquiteturas para permitir que agentes:
 
-```text
-Entendam
-   ↓
-Planejem
-   ↓
-Escolham ferramentas
-   ↓
-Executem
-   ↓
-Registrem contexto
-   ↓
-Tomem novas decisões
+```mermaid
+flowchart LR
+    a["Entendam"] --> b["Planejem"] --> c["Escolham ferramentas"] --> d["Executem"]
+    d --> e["Registrem contexto"] --> f["Tomem novas decisões"]
 ```
 
 ---
@@ -212,20 +204,10 @@ Explorações:
 
 Fluxo conceitual:
 
-```text
-Pesquisa
-   ↓
-Geração
-   ↓
-Revisão
-   ↓
-Personalização
-   ↓
-Publicação
-   ↓
-Distribuição
-   ↓
-Análise
+```mermaid
+flowchart LR
+    a["Pesquisa"] --> b["Geração"] --> c["Revisão"] --> d["Personalização"]
+    d --> e["Publicação"] --> f["Distribuição"] --> g["Análise"]
 ```
 
 ---
@@ -317,18 +299,10 @@ O projeto também pesquisa integrações com sistemas corporativos e plataformas
 
 Exemplos de direção técnica:
 
-```text
-n8n
- ↓
-API / Connector
- ↓
-Sistema Empresarial
- ↓
-Processamento
- ↓
-IA / Regras de Negócio
- ↓
-Ação Automatizada
+```mermaid
+flowchart LR
+    n8["n8n"] --> api["API / Connector"] --> se["Sistema empresarial"]
+    se --> pr["Processamento"] --> ia["IA / Regras de negócio"] --> ac["Ação automatizada"]
 ```
 
 Entre as tecnologias e plataformas investigadas ou planejadas estão:
@@ -363,22 +337,10 @@ Desenvolvimento de fluxos para:
 
 Arquitetura conceitual:
 
-```text
-Lead
- ↓
-CRM
- ↓
-AI Agent
- ↓
-Qualification
- ↓
-Decision
- ↓
-Follow-up
- ↓
-Meeting
- ↓
-Conversion
+```mermaid
+flowchart LR
+    l["Lead"] --> crm["CRM"] --> ag["AI Agent"] --> q["Qualification"]
+    q --> d["Decision"] --> f["Follow-up"] --> m["Meeting"] --> c["Conversion"]
 ```
 
 ---
@@ -402,14 +364,9 @@ A pesquisa explora:
 
 Objetivo:
 
-```text
-Workflow
-   ↓
-Reusable Component
-   ↓
-Service
-   ↓
-SaaS
+```mermaid
+flowchart LR
+    w["Workflow"] --> rc["Reusable Component"] --> s["Service"] --> saas["SaaS"]
 ```
 
 ---
@@ -418,32 +375,16 @@ SaaS
 
 O laboratório está sendo construído em torno de uma arquitetura modular:
 
-```text
-                         USER / EVENT
-                              │
-                              ▼
-                         ┌─────────┐
-                         │   n8n   │
-                         └────┬────┘
-                              │
-            ┌─────────────────┼─────────────────┐
-            ▼                 ▼                 ▼
-       AI Agents            APIs            Databases
-            │                 │                 │
-            ▼                 ▼                 ▼
-        OpenAI /           CRM / ERP         Supabase
-        LLMs               Calendar          Redis
-            │               SAP              PostgreSQL
-            │
-            ▼
-      Decision Layer
-            │
-            ▼
-     Business Automation
-            │
-      ┌─────┼─────┐
-      ▼     ▼     ▼
-   WhatsApp CRM   SaaS
+```mermaid
+flowchart TB
+    ue["User / Event"] --> n8["n8n"]
+    n8 --> ag["AI Agents"] --> llm["OpenAI / LLMs"]
+    n8 --> api["APIs"] --> sys["CRM / ERP<br/>Calendar · SAP"]
+    n8 --> db["Databases"] --> st["Supabase · Redis<br/>PostgreSQL"]
+    llm --> dl["Decision Layer"] --> ba["Business Automation"]
+    ba --> wa["WhatsApp"]
+    ba --> crm["CRM"]
+    ba --> saas["SaaS"]
 ```
 
 ---
@@ -500,17 +441,17 @@ Novas ferramentas, modelos, integrações e arquiteturas são constantemente tes
 
 Capturas de tela dos workflows no editor do n8n, versionadas na raiz do repositório:
 
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181010.jpg"><img src="Captura%20de%20tela%202026-03-13%20181010.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181115.jpg"><img src="Captura%20de%20tela%202026-03-13%20181115.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181237.jpg"><img src="Captura%20de%20tela%202026-03-13%20181237.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181529.jpg"><img src="Captura%20de%20tela%202026-03-13%20181529.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181633.jpg"><img src="Captura%20de%20tela%202026-03-13%20181633.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181701.jpg"><img src="Captura%20de%20tela%202026-03-13%20181701.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181747.jpg"><img src="Captura%20de%20tela%202026-03-13%20181747.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20182007.jpg"><img src="Captura%20de%20tela%202026-03-13%20182007.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-13%20182224.jpg"><img src="Captura%20de%20tela%202026-03-13%20182224.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-18%20130810.jpg"><img src="Captura%20de%20tela%202026-03-18%20130810.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (18/03/2026)</sub></p>
-<p align="center"><a href="Captura%20de%20tela%202026-03-18%20130838.jpg"><img src="Captura%20de%20tela%202026-03-18%20130838.jpg" width="720" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (18/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181010.jpg"><img src="Captura%20de%20tela%202026-03-13%20181010.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181115.jpg"><img src="Captura%20de%20tela%202026-03-13%20181115.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181237.jpg"><img src="Captura%20de%20tela%202026-03-13%20181237.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181529.jpg"><img src="Captura%20de%20tela%202026-03-13%20181529.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181633.jpg"><img src="Captura%20de%20tela%202026-03-13%20181633.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181701.jpg"><img src="Captura%20de%20tela%202026-03-13%20181701.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20181747.jpg"><img src="Captura%20de%20tela%202026-03-13%20181747.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20182007.jpg"><img src="Captura%20de%20tela%202026-03-13%20182007.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-13%20182224.jpg"><img src="Captura%20de%20tela%202026-03-13%20182224.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (13/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-18%20130810.jpg"><img src="Captura%20de%20tela%202026-03-18%20130810.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (18/03/2026)</sub></p>
+<p align="center"><a href="Captura%20de%20tela%202026-03-18%20130838.jpg"><img src="Captura%20de%20tela%202026-03-18%20130838.jpg" width="100%" alt="Workflow n8n"></a><br><sub>Captura de workflow no editor do n8n (18/03/2026)</sub></p>
 
 ---
 
@@ -631,7 +572,6 @@ n8n/
 
 ## ⚠️ Limitações
 
-- Os workflows (`.json`) não estão versionados; o repositório documenta as frentes e mostra capturas dos fluxos.
 - A árvore apresentada como “Estrutura conceitual” é a organização planejada dos fluxos, não a árvore atual do repositório.
 - Não há testes automatizados nem métricas de execução publicadas.
 
