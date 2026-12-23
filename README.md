@@ -376,7 +376,7 @@ flowchart LR
 O laboratório está sendo construído em torno de uma arquitetura modular:
 
 ```mermaid
-flowchart TB
+flowchart LR
     ue["User / Event"] --> n8["n8n"]
     n8 --> ag["AI Agents"] --> llm["OpenAI / LLMs"]
     n8 --> api["APIs"] --> sys["CRM / ERP<br/>Calendar · SAP"]
@@ -509,64 +509,16 @@ Quando os workflows forem versionados como `.json`, a reprodução será pela im
 
 ## 📁 Estrutura do repositório
 
-Árvore atual:
-
 ```text
 n8n/
-├── Captura de tela 2026-03-13 181010.jpg
-├── Captura de tela 2026-03-13 181115.jpg
-├── Captura de tela 2026-03-13 181237.jpg
-├── Captura de tela 2026-03-13 181529.jpg
-├── Captura de tela 2026-03-13 181633.jpg
-├── Captura de tela 2026-03-13 181701.jpg
-├── Captura de tela 2026-03-13 181747.jpg
-├── Captura de tela 2026-03-13 182007.jpg
-├── Captura de tela 2026-03-13 182224.jpg
-├── Captura de tela 2026-03-18 130810.jpg
-├── Captura de tela 2026-03-18 130838.jpg
-└── README.md
+├── Captura de tela 2026-03-13 *.jpg  # 9 capturas de workflows
+├── Captura de tela 2026-03-18 *.jpg  # 2 capturas de workflows
+└── LICENSE · README.md
 ```
 
-Estrutura conceitual (organização planejada dos fluxos):
+Não versionado: os workflows (`.json`) e as credenciais das integrações. O repositório documenta os fluxos, não os distribui.
 
-```text
-n8n/
-│
-├── agents/
-│   ├── instagram/
-│   ├── facebook/
-│   ├── whatsapp/
-│   ├── calendar/
-│   └── conecta-ai/
-│
-├── marketing/
-│   ├── content/
-│   ├── publishing/
-│   ├── campaigns/
-│   └── personas/
-│
-├── youtube/
-│   ├── dark-channel/
-│   └── content-mining/
-│
-├── business/
-│   ├── crm/
-│   ├── sales/
-│   ├── erp/
-│   ├── finance/
-│   └── integrations/
-│
-├── saas/
-│   ├── multi-tenant/
-│   ├── billing/
-│   └── products/
-│
-├── productivity/
-│
-├── mcp/
-│
-└── experiments/
-```
+A organização planejada separa os fluxos por área: `agents/`, `marketing/`, `youtube/`, `business/`, `saas/`, `productivity/`, `mcp/` e `experiments/`.
 
 ---
 
