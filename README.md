@@ -205,9 +205,18 @@ Explorações:
 Fluxo conceitual:
 
 ```mermaid
-flowchart LR
-    a["Pesquisa"] --> b["Geração"] --> c["Revisão"] --> d["Personalização"]
-    d --> e["Publicação"] --> f["Distribuição"] --> g["Análise"]
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        a["Pesquisa"] --> b["Geração"] --> c["Revisão"] --> d["Personalização"]
+    end
+    subgraph R2[" "]
+        direction LR
+        e["Publicação"] --> f["Distribuição"] --> g["Análise"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -338,9 +347,18 @@ Desenvolvimento de fluxos para:
 Arquitetura conceitual:
 
 ```mermaid
-flowchart LR
-    l["Lead"] --> crm["CRM"] --> ag["AI Agent"] --> q["Qualification"]
-    q --> d["Decision"] --> f["Follow-up"] --> m["Meeting"] --> c["Conversion"]
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        l["Lead"] --> crm["CRM"] --> ag["AI Agent"] --> q["Qualification"]
+    end
+    subgraph R2[" "]
+        direction LR
+        d["Decision"] --> f["Follow-up"] --> m["Meeting"] --> c["Conversion"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -376,15 +394,22 @@ flowchart LR
 O laboratório está sendo construído em torno de uma arquitetura modular:
 
 ```mermaid
-flowchart LR
-    ue["User / Event"] --> n8["n8n"]
-    n8 --> ag["AI Agents"] --> llm["OpenAI / LLMs"]
-    n8 --> api["APIs"] --> sys["CRM / ERP<br/>Calendar · SAP"]
-    n8 --> db["Databases"] --> st["Supabase · Redis<br/>PostgreSQL"]
-    llm --> dl["Decision Layer"] --> ba["Business Automation"]
-    ba --> wa["WhatsApp"]
-    ba --> crm["CRM"]
-    ba --> saas["SaaS"]
+flowchart TB
+    subgraph R1["Orquestração"]
+        direction LR
+        ue["User / Event"] --> n8["n8n"]
+        n8 --> ag["AI Agents"] --> llm["OpenAI / LLMs"]
+        n8 --> api["APIs"] --> sys["CRM / ERP<br/>Calendar · SAP"]
+        n8 --> db["Databases"] --> st["Supabase · Redis<br/>PostgreSQL"]
+    end
+    subgraph R2["Decisão e ação"]
+        direction LR
+        dl["Decision Layer"] --> ba["Business Automation"]
+        ba --> wa["WhatsApp"]
+        ba --> crm["CRM"]
+        ba --> saas["SaaS"]
+    end
+    R1 --> R2
 ```
 
 ---
